@@ -102,5 +102,6 @@
     "jupyter-notebook": true,
     "jupyter-data-wrangler": true
   },
-  "claudeCode.preferredLocation": "panel"
+  "claudeCode.preferredLocation": "panel",
+  "chat.mcp.gallery.enabled": true
 }
