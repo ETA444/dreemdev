@@ -3,7 +3,6 @@
   "editor.fontSize": 13,
   "editor.fontFamily": "Menlo, Monaco, 'Courier New', monospace",
   "editor.lineHeight": 1.6,
-  "editor.formatOnSave": true,
   "editor.formatOnPaste": true,
   "editor.wordWrap": "on",
   "editor.rulers": [
@@ -19,7 +18,6 @@
   "workbench.iconTheme": "material-icon-theme",
   "workbench.startupEditor": "none",
   "window.zoomLevel": 0,
-  "workbench.editor.enablePreview": false,
   // ===== PYTHON CONFIGURATION =====
   // snippets handling
   "editor.snippetSuggestions": "top",
@@ -91,7 +89,8 @@
   // ===== MARKDOWN & DOCUMENTATION =====
   "[markdown]": {
     "editor.wordWrap": "on",
-    "editor.formatOnSave": false
+    "editor.formatOnSave": false,
+    "editor.defaultFormatter": "charliermarsh.ruff"
   },
   // ===== SECURITY =====
   "security.workspace.trust.untrustedFiles": "open",
@@ -103,5 +102,20 @@
     "jupyter-data-wrangler": true
   },
   "claudeCode.preferredLocation": "panel",
-  "chat.mcp.gallery.enabled": true
+  "chat.mcp.gallery.enabled": true,
+  "[html]": {
+    "editor.defaultFormatter": "vscode.html-language-features"
+  },
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
 }
