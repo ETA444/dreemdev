@@ -1,0 +1,9 @@
+{
+    "version": "0.2",
+    "ignorePaths": [],
+    "dictionaryDefinitions": [],
+    "dictionaries": [],
+    "words": [],
+    "ignoreWords": ["llms", "LLMS", "unmd", "Dreemer", "listify", "abilit", "datasafari", "dreemcorp", "georgedreemer", "cpanel", "htmllib", "skipschoolmakemoney", "cryptopandemic", "CEFR", "describedby", "venv", "confusables", "noscript", "loader", "instgrm", "figcaption", "screenreader", "dreemdev", "Menlo", "charliermarsh", "aldente", "Dente", "bandwhich", "hotspot", "shellenv", "bwsession", "bwwifi", "keygen", "renv", "zhelp", "toplevel", "bwtn", "pycache", "autofetch", "pytest", "esbenp", "autorefresh"],
+    "import": []
+}
