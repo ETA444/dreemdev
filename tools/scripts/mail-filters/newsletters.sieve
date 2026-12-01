@@ -149,9 +149,31 @@ elsif anyof (
 }
 
 ###############################################################################
+# Studix – other newsletters (Andrew Tate / Cobra Tate Substack)
+# Keep this ABOVE Spirituality. Match From only, never the Subject, so eBay
+# messages about Tate merch stay out of this folder. Do not match all of
+# substack.com (The Pragmatic Engineer and other Dev lists use it).
+###############################################################################
+
+elsif anyof (
+  header :contains "from" [
+    "andrew tate",
+    "cobra tate",
+    "cobracommand@substack.com"
+  ],
+  address :domain :is "from" [
+    "cobratate.com"
+  ]
+)
+{
+  fileinto "Studix";
+  stop;
+}
+
+###############################################################################
 # Studix – Spirituality (Jewish learning only: Chabad, Sefaria, MJL, etc.)
-# Occult / new-age senders (Kabbalah Centre, Monica Berg, Planetaro, …)
-# are discarded by blocked-occult.sieve, which must run first.
+# Blocked senders (Kabbalah Centre, Monica Berg, Planetaro, YouVersion, …)
+# are filed to Trash by blocked-senders.sieve, which must run first.
 ###############################################################################
 
 elsif anyof (
