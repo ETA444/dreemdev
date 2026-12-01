@@ -5,12 +5,13 @@
 > 📖 **Looking for a specific manual?**
 > - Dotfiles Manual → [`dotfiles/README.md`](dotfiles/README.md)
 > - Mac Setup Manual → [`tools/configs/terminal/setup/setup-basics-manual.md`](tools/configs/terminal/setup/setup-basics-manual.md)
-> - VSCode Setup Manual → [`tools/configs/vscode/README.md`](tools/configs/vscode/README.md)
+> - VS Code & Cursor Setup Manual → [`tools/configs/vscode/README.md`](tools/configs/vscode/README.md)
+> - Agent Guide → [`AGENTS.md`](AGENTS.md)
 >
 > 🤖 **Looking for an automated setup script?**
 > - Mac Setup Script → [`tools/configs/terminal/setup/setup-basics.sh`](tools/configs/terminal/setup/setup-basics.sh)
-> - VSCode Extensions Setup script → [`tools/configs/vscode/setup-vscode-extensions.sh`](tools/configs/vscode/setup-vscode-extensions.sh)
-> - VSCode Symlinks Setup script → [`tools/configs/vscode/setup-vscode-symlinks.sh`](tools/configs/vscode/setup-vscode-symlinks.sh)
+> - VS Code / Cursor Extensions Setup script → [`tools/configs/vscode/setup-vscode-extensions.sh`](tools/configs/vscode/setup-vscode-extensions.sh)
+> - VS Code / Cursor Symlinks Setup script → [`tools/configs/vscode/setup-vscode-symlinks.sh`](tools/configs/vscode/setup-vscode-symlinks.sh)
 
 
 ---
@@ -25,10 +26,9 @@ cd ~/dev/dreemdev/tools/configs/terminal/setup
 bash setup-basics.sh
 ```
 
-The script handles: Xcode CLT, Homebrew, Python, R, Oh My Zsh + plugins, Git identity,
-SSH key generation, `~/dev` folder structure, and Python/R playground environments.
+Every step is opt-in. The script can handle: Xcode CLT, Homebrew, Python, R, Oh My Zsh + plugins, AlDente, bandwhich, Git identity, SSH key generation, cloning this repo, the `.zshrc` symlink, `~/dev` folder structure, Python/R playground environments, and cloning additional GitHub repos.
 
-Symlink the shell config after setup:
+If you skipped the `.zshrc` step during setup, symlink the shell config afterwards:
 
 ```bash
 ln -sf ~/dev/dreemdev/dotfiles/.zshrc ~/.zshrc
@@ -41,25 +41,30 @@ source ~/.zshrc
 
 ```text
 dreemdev/
-├─ README.md                        # This file
+├─ README.md                        # This file (hub)
+├─ AGENTS.md                        # Guide for AI agents working in this repo
+├─ .flake8                          # flake8 config (max line length 100)
+├─ cspell.json                      # project word list for the Code Spell Checker
 ├─ dotfiles/
 │  ├─ .zshrc                        # Main zsh config (Oh My Zsh, plugins, aliases)
 │  └─ README.md                     # Full alias & config manual ← detailed docs here
 ├─ tools/
 │  ├─ configs/
 │  │  ├─ terminal/
+│  │  │  ├─ profiles/flabber/       # macOS Terminal.app profile (flabber-dark)
 │  │  │  └─ setup/
-│  │  │     └─ setup-basics.sh      # Interactive new-Mac setup script
-│  │  └─ vscode/                    # VSCode settings and keybindings
+│  │  │     ├─ setup-basics.sh      # Interactive new-Mac setup script
+│  │  │     └─ setup-basics-manual.md
+│  │  └─ vscode/                    # VS Code & Cursor settings, keybindings, snippets, setup scripts
 │  ├─ scripts/
-│  │  └─ mail-filters/              # Gmail / Proton filter exports
+│  │  └─ mail-filters/              # ProtonMail Sieve filters
 │  └─ templates/
-│     └─ vscode/                    # Starter VSCode workspace templates
+│     └─ vscode/                    # Starter VS Code / Cursor workspace template
 └─ projects/
    ├─ python/
    │  └─ playground/                # Python scratch env (venv pre-configured)
    └─ r/
-      ├─ dreemstat/                  # R statistics project
+      ├─ dreemstat/                 # R package of data-science helpers
       └─ playground/                # R scratch env
 ```
 
@@ -101,35 +106,46 @@ bash ~/dev/dreemdev/tools/configs/terminal/setup/setup-basics.sh
 - Python 3 (via Homebrew)
 - R (via Homebrew)
 - Oh My Zsh + `zsh-autosuggestions` + `zsh-syntax-highlighting`
+- AlDente (battery charge limiter, Homebrew cask)
+- bandwhich (terminal bandwidth monitor)
 - `.zshrc` symlink
 - Git global config + SSH key generation
+- Clone this repo (if needed) and optional extra GitHub repos
 - `~/dev/` folder structure
 - Python and R playground environments
 
-### VSCode Configs
+📖 Full Mac setup manual → [`tools/configs/terminal/setup/setup-basics-manual.md`](tools/configs/terminal/setup/setup-basics-manual.md)
 
-Settings and keybindings under `tools/configs/vscode/`. Copy manually or symlink:
+### VS Code & Cursor Configs
 
-```bash
-# macOS VSCode settings path
-ln -sf ~/dev/dreemdev/tools/configs/vscode/settings.json \
-  ~/Library/Application\ Support/Code/User/settings.json
-```
+Settings, keybindings and snippets under `tools/configs/vscode/` are symlinked into both editors (existing real files are backed up first):
 
-You can **automatically symlink** `settings.json`, `keybindings.json` and your snippets using `setup-vscode-symlinks.sh`, like so:
+- VS Code: `~/Library/Application Support/Code/User`
+- Cursor: `~/Library/Application Support/Cursor/User`
 
 ```bash
 bash ~/dev/dreemdev/tools/configs/vscode/setup-vscode-symlinks.sh
 ```
 
-You can also **automatically install and update extensions** using `setup-vscode-extensions.sh`, like so:
+Install (or update with `--force`) the extension list in VS Code and, when the `cursor` CLI is on PATH, in Cursor:
 
 ```bash
 bash ~/dev/dreemdev/tools/configs/vscode/setup-vscode-extensions.sh
 ```
 
-📖 Full VSCode setup scripts manual → [`tools/configs/vscode/README.md`](tools/configs/vscode/README.md)
+To also install Cursor itself via Homebrew, pass `--install-cursor` (opt-in — never runs unless you pass the flag):
 
+```bash
+bash ~/dev/dreemdev/tools/configs/vscode/setup-vscode-extensions.sh --install-cursor
+```
+
+A starter Python workspace (interpreter, Ruff, pytest, debug launch configs) lives at [`tools/templates/vscode/workspace-template1.code-workspace`](tools/templates/vscode/workspace-template1.code-workspace).
+
+📖 Full VS Code & Cursor setup manual → [`tools/configs/vscode/README.md`](tools/configs/vscode/README.md)
+
+### Terminal Profile
+
+A dark macOS Terminal.app profile is stored at [`tools/configs/terminal/profiles/flabber/flabber-dark.terminal`](tools/configs/terminal/profiles/flabber/flabber-dark.terminal).
 
 ### Scripts
 
@@ -138,7 +154,7 @@ Utility scripts under `tools/scripts/`.
 #### Sieve Email Filters
 Filters you can plug-and-play for your email system, currently they are designed to work in ProtonMail without need of any changes.
 
-##### Admininstrative Emails:
+##### Administrative Emails:
 - **2FA Filter:** universal filter to put all of your 2FA-like emails into a 2FA folder.
 - **Web/Bank/Gov:** mix of specific and non-specific filters for your banking, government and web-admin emails.
 
@@ -181,11 +197,13 @@ R
 
 ### dreemstat
 
-An R project for statistical work. Open in RStudio:
+An R package of custom data-science helpers. Currently includes `varselector()` (forward, lasso, ridge and elastic-net variable selection). Open in RStudio:
 
 ```bash
 open ~/dev/dreemdev/projects/r/dreemstat/dreemstat.Rproj
 ```
+
+📖 Package notes → [`projects/r/dreemstat/README.md`](projects/r/dreemstat/README.md)
 
 ---
 
