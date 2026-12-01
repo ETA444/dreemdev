@@ -35,8 +35,6 @@ CURSOR_SKIP=(
   "MattyStacks.sieve-language-support"
   "ms-vscode-remote.remote-ssh"
   "ms-vscode-remote.remote-containers"
-  "GitHub.copilot"
-  "GitHub.copilot-chat"
 )
 
 cursor_should_skip() {
@@ -152,15 +150,16 @@ install_ext streetsidesoftware.code-spell-checker
 install_ext sleistner.vscode-fileutils
 install_ext usernamehw.errorlens
 install_ext ms-vscode.live-server
+install_ext davidanson.vscode-markdownlint
 
 ############################
 # AI / Code Intelligence
 ############################
 
-install_ext GitHub.copilot
-install_ext GitHub.copilot-chat
+install_ext anthropic.claude-code
+install_ext openai.chatgpt
+install_ext openai.codex-audio
 install_ext Continue.continue
-install_ext TabNine.tabnine-vscode
 
 ############################
 # Web / JS / TS / Solidity
