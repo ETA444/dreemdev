@@ -422,9 +422,6 @@ elsif anyof (
     "betterworldbooks",
     "bookdelivery",
     "book delivery",
-	"ascendingflame",
-    "theion publishing",
-    "troy books",
     "princeton university press",
     "abebooks",
     "pimsleur"
