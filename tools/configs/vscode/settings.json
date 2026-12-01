@@ -119,5 +119,11 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "cursor.composer.queueMessageDefaultBehavior": "steer",
-  "cursor.composer.queueManualSendBehavior2": "steer"
+  "cursor.composer.queueManualSendBehavior2": "steer",
+  "tabnine.experimentalAutoImports": true,
+  "yaml.schemas": {
+    "file:///Users/eta444/.cursor/extensions/continue.continue-2.0.0-darwin-arm64/config-yaml-schema.json": [
+      ".continue/**/*.yaml"
+    ]
+  }
 }
