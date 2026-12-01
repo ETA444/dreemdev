@@ -22,7 +22,19 @@ if allof (
       "proton mail",
       "cloudflare",
       "namecheap",
-      "shopify"
+      "shopify",
+      "1password",
+      "perplexity",
+      "hugging face",
+      "huggingface",
+      "cursor",
+      "anthropic",
+      "openai",
+      "discord",
+      "dropbox",
+      "patreon",
+      "pinterest",
+      "waze"
     ],
     header :contains "subject" [
       "pcloud",
@@ -32,7 +44,17 @@ if allof (
       "proton mail",
       "cloudflare",
       "namecheap",
-      "shopify"
+      "shopify",
+      "terms of service",
+      "privacy policy",
+      "updates to our terms",
+      "policy update",
+      "legal agreements",
+      "security notice",
+      "security incident",
+      "1password",
+      "perplexity",
+      "huggingface"
     ]
   )
 )
@@ -92,7 +114,9 @@ elsif allof (
       "unicredit bulbank",
       "unicreditbulbank",
 	    "venmo",
-	    "robinhood"
+	    "robinhood",
+      "paypal",
+      "avici money"
     ],
     header :contains "subject" [
       "ABN AMRO",
@@ -107,7 +131,13 @@ elsif allof (
       "unicreditgroup.bg",
       "unicreditbulbank.bg",
 	    "venmo.com",
-	    "robinhood.com"
+	    "robinhood.com",
+      "paypal.com",
+      "communications.paypal.com",
+      "wise.com",
+      "avici.money",
+      "mails.avici.money",
+      "avicimoney.zendesk.com"
     ]
   )
 )
