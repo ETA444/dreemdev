@@ -1,17 +1,17 @@
-# VS Code Setup Scripts
+# VS Code & Cursor Setup Scripts
 
-This folder contains scripts that define my **standard VS Code setup** for Python, data science, machine learning/AI, web dev, and DevOps. It is meant to help me quickly bootstrap a new Mac or dev machine.
+This folder contains scripts that define my **standard VS Code and Cursor setup** for Python, data science, machine learning/AI, web dev, and DevOps. It is meant to help me quickly bootstrap a new Mac or dev machine. Cursor is optional: the scripts still work with VS Code alone.
 
 ## Overview of Scripts
 
-- `setup-vscode-extensions.sh`: Installs (and optionally updates) my curated VS Code extension stack. Pass `--force` to update all extensions to their latest versions — useful as a periodic maintenance command.
-- `setup-vscode-symlinks.sh`: Symlinks `settings.json`, `keybindings.json`, and `snippets/python.json` from this repo into VS Code's local user config folder, so any edits here are reflected in VS Code automatically.
+- `setup-vscode-extensions.sh`: Installs (and optionally updates) my curated extension stack in VS Code and, when the `cursor` CLI is on PATH, in Cursor. Pass `--force` to update all extensions to their latest versions — useful as a periodic maintenance command. Pass `--install-cursor` to opt in to installing Cursor via Homebrew (`brew install --cask cursor`) if it is not already present; this is never run unless you pass the flag.
+- `setup-vscode-symlinks.sh`: Symlinks `settings.json`, `keybindings.json`, and the `snippets/` folder from this repo into VS Code's and Cursor's local user config folders, so any edits here are reflected in both editors automatically.
 
-Run from terminal (after the `code` CLI is available):
+Run from terminal (after the `code` CLI is available; the `cursor` CLI is needed only if you also use Cursor):
 
 ```bash
 chmod +x setup-vscode-extensions.sh
-chmod +x setup-vscode-config-symlinks.sh
+chmod +x setup-vscode-symlinks.sh
 
 # Fresh install / ensure everything in the list is present
 ./setup-vscode-extensions.sh
@@ -19,15 +19,28 @@ chmod +x setup-vscode-config-symlinks.sh
 # Install + update everything in the list to latest versions
 ./setup-vscode-extensions.sh --force
 
-# Symlink settings.json, keybindings.json and snippets/python.json into VS Code
+# Opt in to install Cursor via Homebrew, then install extensions
+./setup-vscode-extensions.sh --install-cursor
+
+# Combine both flags if you also want to update extensions
+./setup-vscode-extensions.sh --force --install-cursor
+
+# Symlink settings.json, keybindings.json and snippets/ into VS Code and Cursor
 ./setup-vscode-symlinks.sh
 ```
+
+If you install Cursor with Homebrew (or from [cursor.com](https://cursor.com)) and the `cursor` CLI is missing, open Cursor and run **Shell Command: Install 'cursor' command in PATH**, then re-run `setup-vscode-extensions.sh`.
 
 ---
 
 ## Overview of Configuration Files
 
 Note: All are symlinked to the actual system paths by `setup-vscode-symlinks.sh`
+
+- VS Code: `~/Library/Application Support/Code/User`
+- Cursor: `~/Library/Application Support/Cursor/User`
+
+Existing real files (not already symlinks) in either folder are backed up with a `.bak.YYYYMMDD-HHMMSS` suffix before linking.
 
 ### `settings.json` highlights
 - **Editor Basics**: Menlo/Monaco font, rulers at 80/120, formatting on save/paste.
@@ -42,11 +55,32 @@ Note: All are symlinked to the actual system paths by `setup-vscode-symlinks.sh`
 - `` ctrl+` ``: Toggle integrated terminal.
 - `cmd+shift+y`: Toggle output panel.
 
+**Cursor shortcut clash:** Cursor opens its own Settings with `cmd+shift+j`. This repo binds that chord to `notebook.cell.executeAndSelectBelow` when a notebook cell is focused. In a notebook, the Jupyter binding wins; outside a notebook, Cursor Settings should still work. If the clash bothers you, change one of the two shortcuts.
+
 ### `snippets/python.code-snippets` highlights
 
 Snippets are triggered by typing the prefix and pressing `Tab` in any Python file or Jupyter cell.
 
 A detailed manual for the snippets can be found here: `tools/configs/vscode/snippets/README.md`
+
+---
+
+## Cursor support and Open VSX gaps
+
+Cursor uses the Open VSX extension registry, not the VS Code Marketplace. The extensions script installs each ID with `code` when that CLI is on PATH, and with `cursor` when that CLI is on PATH.
+
+These eight extensions are **not on Open VSX**. They are still installed for VS Code, but the script skips them for Cursor and prints a warning:
+
+- `ms-python.vscode-pylance`
+- `ms-toolsai.datawrangler`
+- `ms-toolsai.python-ds-extension-pack`
+- `MattyStacks.sieve-language-support`
+- `ms-vscode-remote.remote-ssh` (Cursor may offer a first-party Remote SSH replacement you can install from its Extensions panel)
+- `ms-vscode-remote.remote-containers`
+- `GitHub.copilot`
+- `GitHub.copilot-chat`
+
+You can also import an existing local VS Code setup from Cursor Settings (General > Account, or Command Palette: "Import VS Code Extensions and Settings") and still use these scripts to keep the repo-managed settings in sync.
 
 ---
 ## `setup-vscode-extensions.sh` in detail
