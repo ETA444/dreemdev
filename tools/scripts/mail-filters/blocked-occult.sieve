@@ -1,0 +1,67 @@
+require ["include", "environment", "variables", "relational",
+         "comparator-i;ascii-numeric", "spamtest", "fileinto"];
+
+# Generated: Do not run this script on spam messages
+if allof (environment :matches "vnd.proton.spam-threshold" "*",
+          spamtest :value "ge" :comparator "i;ascii-numeric" "${1}")
+{
+    return;
+}
+
+###############################################################################
+# Blocked – occult / esoteric / new-age (auto-delete)
+# Keep this filter FIRST in the Proton filter order so these senders are never
+# filed into Studix/Spirituality or Shopping. fileinto "Trash" is Proton's
+# normal Delete (recoverable until Trash is emptied). discard is not used,
+# so a mistaken match can still be restored.
+###############################################################################
+
+if anyof (
+
+  /* 1) Occult / esoteric / new-age domains (exact From domain only) */
+  address :domain :is "from" [
+    "kabbalahcentre.com",
+    "rethinklife.today",
+    "theionpublishing.com",
+    "troybooks.co.uk",
+    "ascendingflame.com",
+    "ascendingflame.org",
+    "planetaro.com",
+    "mindvalley.com",
+    "mailer.mindvalley.com",
+    "hello.mindvalley.com",
+    "daemonic-dreams.co.uk",
+    "daemonicdreams.com"
+  ],
+
+  /* 2) Display names and addresses on shared hosts (Substack, Wix, Mailchimp,
+        Gmail, eBay, Stripe, Apple TestFlight). Do not match the host itself. */
+  header :contains "from" [
+    "asenath mason",
+    "sorita d'este",
+    "sorita deste",
+    "avalonia",
+    "avaloniabooks",
+    "theion publishing",
+    "troy books",
+    "temple of ascending flame",
+    "ascending flame",
+    "kabbalah centre",
+    "monica berg",
+    "daemonic dreams",
+    "dæmonic dreams",
+    "daemonicdreamsstore",
+    "mindvalley",
+    "planetaro",
+    "courtyard books"
+  ],
+
+  /* 3) Planetaro TestFlight / app-update mail that comes from Apple */
+  header :contains "subject" [
+    "Planetaro"
+  ]
+)
+{
+  fileinto "Trash";
+  stop;
+}
