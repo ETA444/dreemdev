@@ -1,0 +1,40 @@
+#!/bin/bash
+set -euo pipefail
+# Do not enable xtrace; secrets must never be logged.
+#
+# Wrapper that starts protonmail-mcp (HTTP mode) against Proton Mail Bridge.
+# Secrets are read from the macOS Keychain at start-up only; nothing is stored in this file.
+#   Keychain items (account = $USER):
+#     protonmail-mcp-bridge      Bridge-generated IMAP/SMTP password (not the Proton login password)
+#     protonmail-mcp-http-token  bearer token protecting the local MCP HTTP endpoint
+
+export PROTONMAIL_USERNAME="${PROTONMAIL_USERNAME:-georgedreemer@protonmail.ch}"
+PROTONMAIL_PASSWORD="$(/usr/bin/security find-generic-password -a "$USER" -s protonmail-mcp-bridge -w)"
+PROTONMAIL_HTTP_TOKEN="$(/usr/bin/security find-generic-password -a "$USER" -s protonmail-mcp-http-token -w)"
+export PROTONMAIL_PASSWORD
+export PROTONMAIL_HTTP_TOKEN
+
+if [ -z "${PROTONMAIL_PASSWORD}" ] || [ -z "${PROTONMAIL_HTTP_TOKEN}" ]; then
+  echo "protonmail-mcp-run: failed to read a required Keychain item" >&2
+  exit 1
+fi
+
+export PROTONMAIL_IMAP_HOST="127.0.0.1"
+export PROTONMAIL_IMAP_PORT="1144"
+export PROTONMAIL_SMTP_HOST="127.0.0.1"
+# Bridge on this Mac listens on IMAP 1144 and SMTP 1026 (not the 1143/1025 defaults).
+export PROTONMAIL_SMTP_PORT="1026"
+export PROTONMAIL_VERIFY_SSL="false"
+export PROTONMAIL_SEND_MODE="draft_only"
+export PROTONMAIL_ALLOW_DESTRUCTIVE="false"
+export PROTONMAIL_LANGUAGE="en"
+export PROTONMAIL_HTTP_HOST="127.0.0.1"
+export PROTONMAIL_HTTP_PORT="8765"
+export PROTONMAIL_HTTP_ALLOWED_HOSTS="proton-mcp.georgedreemer.com,localhost,127.0.0.1"
+export PROTONMAIL_ATTACHMENT_DIR="${HOME}/Library/Application Support/protonmail-mcp/attachments"
+export PROTONMAIL_AUDIT_LOG="${HOME}/Library/Logs/protonmail-mcp-audit.log"
+
+mkdir -p "${HOME}/.config/protonmail-mcp" "${PROTONMAIL_ATTACHMENT_DIR}"
+chmod 700 "${HOME}/.config/protonmail-mcp" "${HOME}/Library/Application Support/protonmail-mcp" "${PROTONMAIL_ATTACHMENT_DIR}"
+
+exec "${HOME}/.local/bin/protonmail-mcp" --http
