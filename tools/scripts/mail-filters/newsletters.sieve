@@ -149,7 +149,9 @@ elsif anyof (
 }
 
 ###############################################################################
-# Studix – Spirituality (Chabad, Sefaria, My Jewish Learning, Kabbalah, etc.)
+# Studix – Spirituality (Jewish learning only: Chabad, Sefaria, MJL, etc.)
+# Occult / new-age senders (Kabbalah Centre, Monica Berg, Planetaro, …)
+# are discarded by blocked-occult.sieve, which must run first.
 ###############################################################################
 
 elsif anyof (
@@ -161,18 +163,15 @@ elsif anyof (
     "myjewishlearning",
     "jewish book council",
     "jewishbooks.org",
-    "kabbalah centre",
-    "kabbalahcentre",
-    "monica berg",
-    "rethinklife",
     "hidabroot",
     "htv.co.il",
-    "vpcontact",
     "jew in the city",
     "jewinthecity",
     "breslov",
     "hebleo",
-    "planetaro"
+    "lehmanns",
+    "artists for israel",
+    "afii.org"
   ],
   header :contains "subject" [
     "Chabad.org",
@@ -185,7 +184,23 @@ elsif anyof (
     "Parashah",
     "Parshat",
     "Shabbos Sheet",
-    "Kabbalah"
+    "ArtScroll Shabbos Table"
+  ],
+  address :domain :is "from" [
+    "chabad.org",
+    "sefaria.org",
+    "mysefer.com",
+    "myjewishlearning.com",
+    "mail.myjewishlearning.com",
+    "registration.myjewishlearning.com",
+    "jewishbooks.org",
+    "htv.co.il",
+    "jewinthecity.com",
+    "breslov.org",
+    "breslov.co.il",
+    "hebleo.com",
+    "lehmanns.co.uk",
+    "afii.org"
   ]
 )
 {
