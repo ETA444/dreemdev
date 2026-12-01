@@ -75,7 +75,13 @@ elsif anyof (
     "coinmarketcap",
     "defi",
     "onchain data",
-	  "Trump Media & Technology Group"
+	  "Trump Media & Technology Group",
+    "quiver quantitative",
+    "quiverquant",
+    "tradingview",
+    "astute investors",
+    "astuteinvestors",
+    "sentora"
   ],
   header :contains "subject" [
     "CoinGecko",
@@ -94,8 +100,8 @@ elsif anyof (
     "on-chain data",
     "onchain data",
     "DeFi update",
-    "BTC",
-	  "ETH"
+    "bitcoin",
+    "ethereum"
   ]
 )
 {
@@ -139,5 +145,92 @@ elsif anyof (
 )
 {
   fileinto "Studix/Science";
+  stop;
+}
+
+###############################################################################
+# Studix – Spirituality (Chabad, Sefaria, My Jewish Learning, Kabbalah, etc.)
+###############################################################################
+
+elsif anyof (
+  header :contains "from" [
+    "chabad",
+    "sefaria",
+    "mysefer",
+    "my jewish learning",
+    "myjewishlearning",
+    "jewish book council",
+    "jewishbooks.org",
+    "kabbalah centre",
+    "kabbalahcentre",
+    "monica berg",
+    "rethinklife",
+    "hidabroot",
+    "htv.co.il",
+    "vpcontact",
+    "jew in the city",
+    "jewinthecity",
+    "breslov",
+    "hebleo",
+    "planetaro"
+  ],
+  header :contains "subject" [
+    "Chabad.org",
+    "Sefaria",
+    "My Jewish Learning",
+    "Hayom Yom",
+    "Today in Judaism",
+    "Daily Tanya",
+    "Daily Mitzvah",
+    "Parashah",
+    "Parshat",
+    "Shabbos Sheet",
+    "Kabbalah"
+  ]
+)
+{
+  fileinto "Studix/Spirituality";
+  stop;
+}
+
+###############################################################################
+# Studix – Politics (The Conversation, ADL, Board of Deputies, ESN, forums, etc.)
+###############################################################################
+
+elsif anyof (
+  header :contains "from" [
+    "the conversation",
+    "adl ",
+    "anti-defamation",
+    "jonathan greenblatt",
+    "board of deputies",
+    "esn groningen",
+    "talencentrum",
+    "rijksuniversiteit",
+    "openai developer forum",
+    "rnc hq",
+    "trump organization"
+  ],
+  header :contains "subject" [
+    "The Conversation",
+    "ADL Antisemitism Briefing",
+    "Community Briefing",
+    "ESN Groningen"
+  ],
+  address :domain :is "from" [
+    "theconversation.com",
+    "mail.theconversation.com",
+    "theconversation.edu.au",
+    "adlmail.org",
+    "bod.org.uk",
+    "esn-groningen.nl",
+    "openai1.discoursemail.com",
+    "rug.nl",
+    "campaigns.rnchq.com",
+    "newsletter.trump.com"
+  ]
+)
+{
+  fileinto "Studix/Politics";
   stop;
 }
