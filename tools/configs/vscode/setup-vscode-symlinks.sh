@@ -39,7 +39,7 @@ link_item() {
   fi
   echo "Linking:"
   echo "  $src -> $dest"
-  ln -sf "$src" "$dest"
+  ln -sfh "$src" "$dest"
 }
 
 # Link settings, keybindings and snippets into one editor's User folder
