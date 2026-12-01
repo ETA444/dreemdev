@@ -9,16 +9,18 @@ if allof (environment :matches "vnd.proton.spam-threshold" "*",
 }
 
 ###############################################################################
-# Blocked – occult / esoteric / new-age (auto-delete)
+# Blocked senders (auto-delete)
 # Keep this filter FIRST in the Proton filter order so these senders are never
 # filed into Studix/Spirituality or Shopping. fileinto "Trash" is Proton's
 # normal Delete (recoverable until Trash is emptied). discard is not used,
 # so a mistaken match can still be restored.
+# YouVersion / Biblica are the Christian Bible app, not Jewish learning.
+# Do not match the substring "biblica" (it would also match "biblical").
 ###############################################################################
 
 if anyof (
 
-  /* 1) Occult / esoteric / new-age domains (exact From domain only) */
+  /* 1) Blocked sender domains (exact From domain only) */
   address :domain :is "from" [
     "kabbalahcentre.com",
     "rethinklife.today",
@@ -31,7 +33,12 @@ if anyof (
     "mailer.mindvalley.com",
     "hello.mindvalley.com",
     "daemonic-dreams.co.uk",
-    "daemonicdreams.com"
+    "daemonicdreams.com",
+    "youversion.com",
+    "bible.com",
+    "mail.bible.com",
+    "biblica.com",
+    "mail.biblica.com"
   ],
 
   /* 2) Display names and addresses on shared hosts (Substack, Wix, Mailchimp,
@@ -53,7 +60,8 @@ if anyof (
     "daemonicdreamsstore",
     "mindvalley",
     "planetaro",
-    "courtyard books"
+    "courtyard books",
+    "youversion"
   ],
 
   /* 3) Planetaro TestFlight / app-update mail that comes from Apple */
