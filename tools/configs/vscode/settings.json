@@ -86,6 +86,7 @@
   },
   // ===== EXTENSIONS =====
   "extensions.ignoreRecommendations": true,
+  "todo-tree.ripgrep.ripgrep": "/opt/homebrew/bin/rg",
   // ===== MARKDOWN & DOCUMENTATION =====
   "[markdown]": {
     "editor.wordWrap": "on",
@@ -120,9 +121,11 @@
   },
   "cursor.composer.queueMessageDefaultBehavior": "steer",
   "cursor.composer.queueManualSendBehavior2": "steer",
-  "tabnine.experimentalAutoImports": true,
   "yaml.schemas": {
     "file:///Users/eta444/.cursor/extensions/continue.continue-2.0.0-darwin-arm64/config-yaml-schema.json": [
+      ".continue/**/*.yaml"
+    ],
+    "file:///Users/eta444/.vscode/extensions/continue.continue-2.0.0-darwin-arm64/config-yaml-schema.json": [
       ".continue/**/*.yaml"
     ]
   }
