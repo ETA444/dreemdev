@@ -6,12 +6,14 @@
 > - Dotfiles Manual → [`dotfiles/README.md`](dotfiles/README.md)
 > - Mac Setup Manual → [`tools/configs/terminal/setup/setup-basics-manual.md`](tools/configs/terminal/setup/setup-basics-manual.md)
 > - VS Code & Cursor Setup Manual → [`tools/configs/vscode/README.md`](tools/configs/vscode/README.md)
+> - Proton Mail Bridge + MCP Setup Manual → [`tools/configs/protonmail-mcp/README.md`](tools/configs/protonmail-mcp/README.md)
 > - Agent Guide → [`AGENTS.md`](AGENTS.md)
 >
 > 🤖 **Looking for an automated setup script?**
 > - Mac Setup Script → [`tools/configs/terminal/setup/setup-basics.sh`](tools/configs/terminal/setup/setup-basics.sh)
 > - VS Code / Cursor Extensions Setup script → [`tools/configs/vscode/setup-vscode-extensions.sh`](tools/configs/vscode/setup-vscode-extensions.sh)
 > - VS Code / Cursor Symlinks Setup script → [`tools/configs/vscode/setup-vscode-symlinks.sh`](tools/configs/vscode/setup-vscode-symlinks.sh)
+> - Proton Mail Bridge + MCP Setup script → [`tools/configs/protonmail-mcp/setup-protonmail-mcp.sh`](tools/configs/protonmail-mcp/setup-protonmail-mcp.sh)
 
 
 ---
@@ -55,7 +57,8 @@ dreemdev/
 │  │  │  └─ setup/
 │  │  │     ├─ setup-basics.sh      # Interactive new-Mac setup script
 │  │  │     └─ setup-basics-manual.md
-│  │  └─ vscode/                    # VS Code & Cursor settings, keybindings, snippets, setup scripts
+│  │  ├─ vscode/                    # VS Code & Cursor settings, keybindings, snippets, setup scripts
+│  │  └─ protonmail-mcp/            # Proton Mail Bridge + protonmail-mcp + cloudflared setup (no secrets)
 │  ├─ scripts/
 │  │  └─ mail-filters/              # ProtonMail Sieve filters
 │  └─ templates/
@@ -143,6 +146,16 @@ A starter Python workspace (interpreter, Ruff, pytest, debug launch configs) liv
 
 📖 Full VS Code & Cursor setup manual → [`tools/configs/vscode/README.md`](tools/configs/vscode/README.md)
 
+### Proton Mail Bridge + MCP
+
+Reproduces the local Proton Mail Bridge + `protonmail-mcp` (draft-only) + Cloudflare Tunnel setup. Secrets stay in the macOS Keychain; the repo only holds item names.
+
+```bash
+bash ~/dev/dreemdev/tools/configs/protonmail-mcp/setup-protonmail-mcp.sh
+```
+
+📖 Full manual → [`tools/configs/protonmail-mcp/README.md`](tools/configs/protonmail-mcp/README.md)
+
 ### Terminal Profile
 
 A dark macOS Terminal.app profile is stored at [`tools/configs/terminal/profiles/flabber/flabber-dark.terminal`](tools/configs/terminal/profiles/flabber/flabber-dark.terminal).
@@ -159,11 +172,19 @@ Filters you can plug-and-play for your email system, currently they are designed
 - **Web/Bank/Gov:** mix of specific and non-specific filters for your banking, government and web-admin emails.
 
 ##### Informative Emails:
-- **Newsletters:** mix of specific and non-specific filters for your newsletters categorized by information type (e.g. science, spirituality, programming, etc.)
+- **Newsletters:** mix of specific and non-specific filters for your newsletters categorized by information type (e.g. science, spirituality, politics, programming, finance, etc.)
+- **Trading:** filters for crypto, stocks and real-estate platform emails (Creatrix/Trading folders).
+
+##### Career:
+- **Career DXB:** files ATS (Greenhouse, Lever, Ashby, Workable, Workday, SmartRecruiters, etc.), job board (Bayt, LinkedIn job alerts and messages, etc.) and application-reply emails into `Creatrix/Career/DXB` so the daily reply scan finds them. Keep it above the 2FA, shopping and promotion filters.
 
 ##### Shopping & Bills:
 - **Invoices & Tickets:** universal filters for invoices, bills, tickets, etc.
 - **Promotions:** mix of specific and non-specific filters for promotional emails categorized by product category (e.g. fashion, books, tech, general, etc.)
+- **Promotions catch-all:** last-resort filter for bulk mail (`List-Unsubscribe`, `List-Id`, `Precedence: bulk`) that no specific filter claimed, with an allow-list. Keep it last in the filter order.
+
+##### Filter order in Proton:
+Each file is one filter and every match ends with `stop`, so order matters: **Career DXB → 2FA → Web/Bank/Gov → Invoices & Tickets → Trading → Newsletters → Promotions → Promotions catch-all.** Proton disables filters silently when a billing issue occurs, so re-check **Settings → Filters** is on after any plan change.
 
 ---
 
