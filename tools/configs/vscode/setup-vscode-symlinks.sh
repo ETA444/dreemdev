@@ -4,15 +4,18 @@ set -e
 # Base paths
 REPO_VSCODE_DIR="$HOME/dev/dreemdev/tools/configs/vscode"
 VSCODE_USER_DIR="$HOME/Library/Application Support/Code/User"
+CURSOR_USER_DIR="$HOME/Library/Application Support/Cursor/User"
 
-echo "Symlinking VS Code config from:"
+echo "Symlinking VS Code / Cursor config from:"
 echo "  $REPO_VSCODE_DIR"
 echo "to:"
 echo "  $VSCODE_USER_DIR"
+echo "  $CURSOR_USER_DIR"
 echo
 
-# Ensure target directory exists
+# Ensure target directories exist
 mkdir -p "$VSCODE_USER_DIR"
+mkdir -p "$CURSOR_USER_DIR"
 
 # Backup existing item if it is a real file/folder (not already a symlink)
 backup_if_real() {
@@ -39,17 +42,21 @@ link_item() {
   ln -sf "$src" "$dest"
 }
 
-# settings.json
-backup_if_real "$VSCODE_USER_DIR/settings.json"
-link_item "$REPO_VSCODE_DIR/settings.json" "$VSCODE_USER_DIR/settings.json"
+# Link settings, keybindings and snippets into one editor's User folder
+link_user_dir() {
+  local dest_dir="$1"
+  backup_if_real "$dest_dir/settings.json"
+  link_item "$REPO_VSCODE_DIR/settings.json" "$dest_dir/settings.json"
 
-# keybindings.json
-backup_if_real "$VSCODE_USER_DIR/keybindings.json"
-link_item "$REPO_VSCODE_DIR/keybindings.json" "$VSCODE_USER_DIR/keybindings.json"
+  backup_if_real "$dest_dir/keybindings.json"
+  link_item "$REPO_VSCODE_DIR/keybindings.json" "$dest_dir/keybindings.json"
 
-# snippets/ folder
-backup_if_real "$VSCODE_USER_DIR/snippets"
-link_item "$REPO_VSCODE_DIR/snippets" "$VSCODE_USER_DIR/snippets"
+  backup_if_real "$dest_dir/snippets"
+  link_item "$REPO_VSCODE_DIR/snippets" "$dest_dir/snippets"
+}
+
+link_user_dir "$VSCODE_USER_DIR"
+link_user_dir "$CURSOR_USER_DIR"
 
 echo
-echo "Done. Restart VS Code if it was open."
+echo "Done. Restart VS Code or Cursor if either was open."
