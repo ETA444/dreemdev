@@ -85,7 +85,7 @@
     "**/.ipynb_checkpoints": true
   },
   // ===== EXTENSIONS =====
-  "extensions.ignoreRecommendations": false,
+  "extensions.ignoreRecommendations": true,
   // ===== MARKDOWN & DOCUMENTATION =====
   "[markdown]": {
     "editor.wordWrap": "on",
@@ -117,5 +117,7 @@
   },
   "[json]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
-  }
+  },
+  "cursor.composer.queueMessageDefaultBehavior": "steer",
+  "cursor.composer.queueManualSendBehavior2": "steer"
 }
