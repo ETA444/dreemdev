@@ -58,7 +58,18 @@ if header :contains "subject" [
   "Pending bills in ePay.bg",
   "subscription",
   "renewed",
-  "Barber Studio"
+  "Barber Studio",
+  "details of your order",
+  "your order is confirmed",
+  "order is confirmed",
+  "order has been scheduled",
+  "order has been cancelled",
+  "order successfully placed",
+  "order placed",
+  "your recent purchase",
+  "fiscal receipt",
+  "фискален",
+  "потвърждение на поръчка"
 ]
 {
   fileinto "Shopping/Invoices";
@@ -131,7 +142,9 @@ if anyof (
     "sncf",
     "omio",
     "obilet",
-	  "union ivkoni"
+	  "union ivkoni",
+    "nederlandse spoorwegen",
+    "ov-chipkaart"
   ]
 )
 {
@@ -177,7 +190,11 @@ elsif anyof (
 	  "проследяване",
 	  "пратка",
 	  "еконт",
-	  "пратки"
+	  "пратки",
+    "order update",
+    "update on your order",
+    "will arrive soon",
+    "is now with its carrier"
   ],
 
   # Courier / carrier names in From
@@ -242,7 +259,9 @@ elsif anyof (
     "goat",
     "wallapop",
     "kleiderkreisel",
-	"olx"
+	"olx",
+    "knoowy",
+    "stuvia"
   ],
   header :contains "subject" [
     "StockX",
@@ -254,7 +273,9 @@ elsif anyof (
     "GOAT",
     "Wallapop",
     "Kleiderkreisel",
-	"OLX"
+	"OLX",
+    "Knoowy",
+    "Stuvia"
   ],
   address :domain :is "from" [
     "stockx.com",
@@ -264,7 +285,9 @@ elsif anyof (
     "grailed.com",
     "depop.com",
     "goat.com",
-	  "olx.bg"
+	  "olx.bg",
+    "knoowy.com",
+    "stuvia.com"
   ]
 )
 {
