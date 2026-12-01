@@ -175,6 +175,9 @@ Filters you can plug-and-play for your email system, currently they are designed
 - **Newsletters:** mix of specific and non-specific filters for your newsletters categorized by information type (e.g. science, spirituality, politics, programming, finance, etc.)
 - **Trading:** filters for crypto, stocks and real-estate platform emails (Creatrix/Trading folders).
 
+##### Blocked:
+- **Blocked occult:** first-position filter. Files occult, esoteric and new-age senders (occult bookstores, Kabbalah Centre, etc.) into Trash. Jewish learning stays in Studix/Spirituality.
+
 ##### Career:
 - **Career DXB:** files ATS (Greenhouse, Lever, Ashby, Workable, Workday, SmartRecruiters, etc.), job board (Bayt, LinkedIn job alerts and messages, etc.) and application-reply emails into `Creatrix/Career/DXB` so the daily reply scan finds them. Keep it above the 2FA, shopping and promotion filters.
 
@@ -184,7 +187,7 @@ Filters you can plug-and-play for your email system, currently they are designed
 - **Promotions catch-all:** last-resort filter for bulk mail (`List-Unsubscribe`, `List-Id`, `Precedence: bulk`) that no specific filter claimed, with an allow-list. Keep it last in the filter order.
 
 ##### Filter order in Proton:
-Each file is one filter and every match ends with `stop`, so order matters: **Career DXB → 2FA → Web/Bank/Gov → Invoices & Tickets → Trading → Newsletters → Promotions → Promotions catch-all.** Proton disables filters silently when a billing issue occurs, so re-check **Settings → Filters** is on after any plan change.
+Each file is one filter and every match ends with `stop`, so order matters: **Blocked occult → Career DXB → 2FA → Web/Bank/Gov → Invoices & Tickets → Trading → Newsletters → Promotions → Promotions catch-all.** Proton disables filters silently when a billing issue occurs, so re-check **Settings → Filters** is on after any plan change.
 
 ---
 
