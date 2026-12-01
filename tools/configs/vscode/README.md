@@ -47,6 +47,7 @@ Existing real files (not already symlinks) in either folder are backed up with a
 - **Python / Data Science**: Ruff as the default formatter and linter (pylint/flake8 disabled to avoid noise), with `.venv` auto-activation.
 - **Jupyter**: Optimizations for notebook interactive windows and workspace root handling.
 - **Excludes**: Cleaned up file explorer and search trees (ignoring `__pycache__`, `.venv`, `.ipynb_checkpoints`, etc.).
+- **Todo Tree**: points at Homebrew ripgrep (`todo-tree.ripgrep.ripgrep` = `/opt/homebrew/bin/rg`). Install with `brew install ripgrep` if `rg` is missing.
 
 ### `keybindings.json` highlights
 - `cmd+shift+j`: Execute Jupyter cell and select below.
@@ -69,7 +70,7 @@ A detailed manual for the snippets can be found here: `tools/configs/vscode/snip
 
 Cursor uses the Open VSX extension registry, not the VS Code Marketplace. The extensions script installs each ID with `code` when that CLI is on PATH, and with `cursor` when that CLI is on PATH.
 
-These eight extensions are **not on Open VSX**. They are still installed for VS Code, but the script skips them for Cursor and prints a warning:
+These six extensions are **not on Open VSX**. They are still installed for VS Code, but the script skips them for Cursor and prints a warning:
 
 - `ms-python.vscode-pylance`
 - `ms-toolsai.datawrangler`
@@ -77,8 +78,6 @@ These eight extensions are **not on Open VSX**. They are still installed for VS 
 - `MattyStacks.sieve-language-support`
 - `ms-vscode-remote.remote-ssh` (Cursor may offer a first-party Remote SSH replacement you can install from its Extensions panel)
 - `ms-vscode-remote.remote-containers`
-- `GitHub.copilot`
-- `GitHub.copilot-chat`
 
 You can also import an existing local VS Code setup from Cursor Settings (General > Account, or Command Palette: "Import VS Code Extensions and Settings") and still use these scripts to keep the repo-managed settings in sync.
 
@@ -174,6 +173,7 @@ code --install-extension streetsidesoftware.code-spell-checker
 code --install-extension sleistner.vscode-fileutils
 code --install-extension usernamehw.errorlens
 code --install-extension ms-vscode.live-server
+code --install-extension davidanson.vscode-markdownlint
 ```
 
 Notes:
@@ -185,23 +185,23 @@ Notes:
 - `fileutils` speeds up creating/moving/renaming files.
 - `errorlens` brings diagnostics inline, closer to JetBrains IDE behavior. [web:106]
 - `live-server` is handy for quick web previews during dev.
+- `vscode-markdownlint` lints Markdown files.
 
 ---
 
 ### 6. AI / Code Intelligence
 
 ```bash
-code --install-extension GitHub.copilot
-code --install-extension GitHub.copilot-chat
+code --install-extension anthropic.claude-code
+code --install-extension openai.chatgpt
+code --install-extension openai.codex-audio
 code --install-extension Continue.continue
-code --install-extension TabNine.tabnine-vscode
 ```
 
 Notes:
 
-- `GitHub.copilot` + `GitHub.copilot-chat` serve as the main pair programmer and in‑editor chat. [web:128][web:134]
-- `Continue` is an open, model‑agnostic assistant that can connect to different LLMs. [web:113][web:131]
-- `Tabnine` is a privacy‑focused completion engine. [web:102][web:134]
+- `claude-code`, `chatgpt`, and `codex-audio` are the in-editor AI tools in regular use.
+- `Continue` is an open, model‑agnostic assistant that can connect to different LLMs.
 
 ---
 
