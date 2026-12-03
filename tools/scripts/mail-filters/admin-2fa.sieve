@@ -41,7 +41,12 @@ if anyof (
     "multi-factor authentication",
     "mfa code",
     "please verify your device",
-	  "Passcode:"
+	  "Passcode:",
+    "confirmation code",
+    "confirm your email",
+    "verify your email",
+    "verify your account",
+    "забравена парола"
   ],
 
   /* Login / sign-in verification flows */
