@@ -58,6 +58,8 @@ if anyof (
 elsif anyof (
   header :contains "from" [
     "coingecko",
+    "geckoterminal",
+    "fomoapp",
     "binance",
     "binance academy",
     "financial times",
