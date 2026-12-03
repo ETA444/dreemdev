@@ -79,3 +79,27 @@ if anyof (
   fileinto "Trash";
   stop;
 }
+
+###############################################################################
+# eBay member-message notifications (duplicate of the in-app inbox)
+# Must stay in this first-position filter. Both tests are required:
+# members.ebay.* (uk, de, com, in, …) AND subject "sent a message about".
+# Official eBay order, payment, shipping, incomplete-order and security
+# mail comes from ebay@ebay.com (and similar), not members.ebay.*, and
+# does not use that subject, so it stays in Inbox. Do not match
+# X-Ebay-Mailtracker alone — official mail uses that header too.
+###############################################################################
+
+if allof (
+  address :domain :matches "from" [
+    "members.ebay.*",
+    "*.members.ebay.*"
+  ],
+  header :contains "subject" [
+    "sent a message about"
+  ]
+)
+{
+  fileinto "Trash";
+  stop;
+}
