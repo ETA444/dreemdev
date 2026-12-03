@@ -69,7 +69,19 @@ if header :contains "subject" [
   "your recent purchase",
   "fiscal receipt",
   "фискален",
-  "потвърждение на поръчка"
+  "потвърждение на поръчка",
+  "вашата поръчка",
+  "поръчка №",
+  "поръчка в",
+  "е получена успешно",
+  "purchase is confirmed",
+  "payment was successful",
+  "order received",
+  "sales order",
+  "deine bestellung",
+  "your order information",
+  "абонамент",
+  "планът ти е анулиран"
 ]
 {
   fileinto "Shopping/Invoices";
@@ -194,7 +206,14 @@ elsif anyof (
     "order update",
     "update on your order",
     "will arrive soon",
-    "is now with its carrier"
+    "is now with its carrier",
+    "versandbestätigung",
+    "zugestellt",
+    "dein paket ist da",
+    "доставена",
+    "изпратена",
+    "опаковане",
+    "вече е изпратена"
   ],
 
   # Courier / carrier names in From
