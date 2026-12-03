@@ -67,6 +67,12 @@ if anyof (
   /* 3) Planetaro TestFlight / app-update mail that comes from Apple */
   header :contains "subject" [
     "Planetaro"
+  ],
+
+  /* 4) New-age / astrology TestFlight invites */
+  header :contains "subject" [
+    "Astrology Widgets",
+    "Lunar & Sky"
   ]
 )
 {
