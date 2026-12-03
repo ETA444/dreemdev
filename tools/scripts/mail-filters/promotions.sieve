@@ -589,10 +589,15 @@ elsif anyof (
     "free delivery",
     "free gift",
 	  "10%",
+	  "10 %",
 	  "15%",
+	  "15 %",
     "20%",
+    "20 %",
     "25%",
+    "25 %",
     "30%",
+    "30 %",
 	  "35%",
 	  "40%",
 	  "45%",
@@ -662,7 +667,26 @@ elsif anyof (
     "HeliumDeploy",
     "NordVPN",
     "IconScout",
-    "JARVEE"
+    "JARVEE",
+
+    /* Hide My Email / newsletter senders whose From domain is
+       privaterelay.appleid.com. Match the display name or the encoded
+       local-part (e.g. card_at_kcard_kaufland_de_…). */
+    "kaufland",
+    "makeup.bg",
+    "makeup_bg",
+    "ozone.bg",
+    "ozone_bg",
+    "crazygames",
+    "electromaps",
+    "ridecheck",
+    "klingai",
+    "notify.picsart",
+    "newsletter@x.com",
+    "outly.it",
+    "glovo",
+    "gombashop",
+    "tonerlx"
 
   ],
   header :contains "subject" [
@@ -670,6 +694,53 @@ elsif anyof (
     "TheToyShop",
     "Toy Shop",
 	  "unread messages"
+  ],
+
+  /* Review requests. Pazaruvaj / Árukereső send as "Коректен магазин"
+     for many shops (e.g. Elinor.bg). Also cover common review platforms.
+     Do not match the bare word "review" — Apple "response to your review"
+     stays in Inbox. */
+  address :domain :matches "from" [
+    "pazaruvaj.com",
+    "*.pazaruvaj.com",
+    "arukereso.com",
+    "*.arukereso.com",
+    "arukereso.hu",
+    "*.arukereso.hu",
+    "trustpilot.com",
+    "*.trustpilot.com",
+    "ekomi.com",
+    "*.ekomi.com",
+    "ekomi.de",
+    "*.ekomi.de",
+    "reviews.io",
+    "*.reviews.io"
+  ],
+  header :contains "from" [
+    "korektenmagazin",
+    "коректен магазин",
+    "pazaruvaj",
+    "arukereso",
+    "trustpilot",
+    "ekomi",
+    "reviews.io"
+  ],
+  header :contains "subject" [
+    "доволни ли сте",
+    "оценете",
+    "отзив",
+    "wie hat's dir gefallen",
+    "jetzt produkt bewerten",
+    "produkt bewerten",
+    "how would you rate",
+    "would you recommend",
+    "rate the support",
+    "leave a review",
+    "leave us a review",
+    "review your order",
+    "review your purchase",
+    "rate your order",
+    "rate your purchase"
   ]
 )
 {
