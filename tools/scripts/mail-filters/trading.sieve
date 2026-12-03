@@ -21,7 +21,8 @@ if anyof (
     "moonpay",
     "opensea",
     "bleap",
-    "topper"
+    "topper",
+    "crypto.com"
   ],
   address :domain :is "from" [
     "sendpromo.gate.io",
@@ -32,7 +33,9 @@ if anyof (
     "marinade.finance",
     "bleap.finance",
     "mail.topperpay.com",
-    "marketing.topperpay.com"
+    "marketing.topperpay.com",
+    "crypto.com",
+    "mail.crypto.com"
   ]
 )
 {
