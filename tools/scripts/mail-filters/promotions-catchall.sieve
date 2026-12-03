@@ -11,7 +11,7 @@ if allof (environment :matches "vnd.proton.spam-threshold" "*",
 ###############################################################################
 # Shopping / Promotions catch-all (bulk mail no specific filter claimed)
 # Keep this filter LAST in the Proton filter order. Anything that carries a
-# List-Unsubscribe / List-Id header or "Precedence: bulk" and was not filed by
+# List-Unsubscribe, List-Unsubscribe-Post, List-Id, or "Precedence: bulk" and was not filed by
 # an earlier filter lands in Shopping/Promotions/General.
 ###############################################################################
 
@@ -31,7 +31,18 @@ if anyof (
     "security code",
     "login code",
     "password reset",
-    "security alert"
+    "security alert",
+    "deine bestellung",
+    "versandbestätigung",
+    "zugestellt",
+    "вашата поръчка",
+    "поръчка №",
+    "е получена успешно",
+    "доставена",
+    "изпратена",
+    "purchase is confirmed",
+    "payment was successful",
+    "order received"
   ],
 
   /* Own domains and accounts I actively use */
@@ -45,8 +56,7 @@ if anyof (
     "x.ai",
     "*.x.ai",
     "x.com",
-    "picsart.com",
-    "*.picsart.com"
+    "picsart.com"
   ]
 )
 {
@@ -54,8 +64,11 @@ if anyof (
     return;
 }
 
+# Apple Hide My Email often keeps List-Unsubscribe-Post but drops
+# List-Unsubscribe, so the Post header is enough of a bulk signal here.
 if anyof (
   exists "list-unsubscribe",
+  exists "list-unsubscribe-post",
   exists "list-id",
   header :contains "precedence" ["bulk", "list", "junk"]
 )
