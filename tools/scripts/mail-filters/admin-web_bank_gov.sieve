@@ -34,7 +34,9 @@ if allof (
       "dropbox",
       "patreon",
       "pinterest",
-      "waze"
+      "waze",
+      "reddit",
+      "office_spark"
     ],
     header :contains "subject" [
       "pcloud",
@@ -50,6 +52,9 @@ if allof (
       "updates to our terms",
       "policy update",
       "legal agreements",
+      "общите условия",
+      "политиката за защита",
+      "правни документи",
       "security notice",
       "security incident",
       "1password",
