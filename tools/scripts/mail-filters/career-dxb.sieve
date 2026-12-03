@@ -110,7 +110,9 @@ if anyof (
     "remoteok.com",
     "*.remoteok.com",
     "weworkremotely.com",
-    "*.weworkremotely.com"
+    "*.weworkremotely.com",
+    "scrolltalents.online",
+    "*.scrolltalents.online"
   ],
 
   /* 3) LinkedIn job alerts, messages and applications only (not invitations or feed) */
@@ -163,7 +165,13 @@ if anyof (
     "move forward with your application",
     "not moving forward",
     "job offer",
-    "offer letter"
+    "offer letter",
+    "role at",
+    "engineering opening",
+    "job opening",
+    "we're hiring",
+    "open role",
+    "open position"
   ],
 
   /* 5) Recruiter / talent-team mailboxes (From local part) */
