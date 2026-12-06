@@ -22,7 +22,8 @@ if anyof (
     "opensea",
     "bleap",
     "topper",
-    "crypto.com"
+    "crypto.com",
+	  "fomoapp_at_mail_beehiiv_com_z2p4c7wtmy_0cd1963d@privaterelay.appleid.com"
   ],
   address :domain :is "from" [
     "sendpromo.gate.io",
