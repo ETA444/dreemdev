@@ -9,6 +9,25 @@ if allof (environment :matches "vnd.proton.spam-threshold" "*",
 }
 
 ###############################################################################
+# Skip review requests so Promotions can file them. "вашата поръчка" would
+# otherwise send "Оценете Вашата поръчка" to Invoices.
+###############################################################################
+
+if header :contains "subject" [
+  "оценете",
+  "доволни ли сте",
+  "how would you rate",
+  "would you recommend",
+  "leave a review",
+  "leave us a review",
+  "review your order",
+  "rate your order"
+]
+{
+    return;
+}
+
+###############################################################################
 # Shopping – Invoices / Receipts / Payment confirmations (broad)
 ###############################################################################
 
@@ -81,7 +100,24 @@ if header :contains "subject" [
   "deine bestellung",
   "your order information",
   "абонамент",
-  "планът ти е анулиран"
+  "планът ти е анулиран",
+  "документ за продажба",
+  "за поръчка",
+  "е потвърдена",
+  "е приета",
+  "промяна в статуса",
+  "bestätigt",
+  "bestellung bestätigt"
+]
+{
+  fileinto "Shopping/Invoices";
+  stop;
+}
+
+# Receipt / invoice sending platforms (e.g. sendway.eu for hof.bg)
+if address :domain :matches "from" [
+  "sendway.eu",
+  "*.sendway.eu"
 ]
 {
   fileinto "Shopping/Invoices";
@@ -207,6 +243,9 @@ elsif anyof (
     "update on your order",
     "will arrive soon",
     "is now with its carrier",
+    "wurde versandt",
+    "versandt",
+    "bereit zum versand",
     "versandbestätigung",
     "zugestellt",
     "dein paket ist da",
@@ -219,6 +258,7 @@ elsif anyof (
   # Courier / carrier names in From
   header :contains "from" [
     "speedy",
+    "sendcloud",
     "econt",
     "boxnow",
     "ggbg",
