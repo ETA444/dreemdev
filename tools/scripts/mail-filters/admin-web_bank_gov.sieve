@@ -36,7 +36,11 @@ if allof (
       "pinterest",
       "waze",
       "reddit",
-      "office_spark"
+      "office_spark",
+      "slack",
+      "gitlab",
+      "gitguardian",
+      "dmarcreports"
     ],
     header :contains "subject" [
       "pcloud",
