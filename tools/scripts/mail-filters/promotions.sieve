@@ -497,7 +497,8 @@ elsif anyof (
     "Sneak",
 	  "Cheeky",
     "xxl nutrition",
-    "nutra best"
+    "nutra best",
+    "nutrabest"
   ],
   header :contains "subject" [
     "gym",
@@ -686,7 +687,11 @@ elsif anyof (
     "outly.it",
     "glovo",
     "gombashop",
-    "tonerlx"
+    "tonerlx",
+    "hof.bg",
+    "smile.io",
+    "fragrance-gems",
+    "fragrancegems"
 
   ],
   header :contains "subject" [
