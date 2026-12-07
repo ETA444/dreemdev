@@ -42,7 +42,11 @@ if anyof (
     "изпратена",
     "purchase is confirmed",
     "payment was successful",
-    "order received"
+    "order received",
+    "документ за продажба",
+    "е потвърдена",
+    "bestätigt",
+    "wurde versandt"
   ],
 
   /* Own domains and accounts I actively use */
