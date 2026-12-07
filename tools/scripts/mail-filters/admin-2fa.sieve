@@ -46,7 +46,10 @@ if anyof (
     "confirm your email",
     "verify your email",
     "verify your account",
-    "забравена парола"
+    "забравена парола",
+    "reset your password",
+    "password changed",
+    "sign in from a new device"
   ],
 
   /* Login / sign-in verification flows */
