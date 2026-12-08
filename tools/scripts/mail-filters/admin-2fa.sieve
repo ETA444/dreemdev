@@ -49,7 +49,23 @@ if anyof (
     "забравена парола",
     "reset your password",
     "password changed",
-    "sign in from a new device"
+    "sign in from a new device",
+    "имейл ли е",
+    "потвърдете имейл",
+    "потвърдете вашия имейл",
+    "потвърдете абонамента",
+    "потвърждение на имейл",
+    "код за потвърждение",
+    "код за вход",
+    "код за достъп",
+    "нова парола",
+    "смяна на парола",
+    "възстановяване на парола",
+    "bestätigungscode",
+    "anmeldecode",
+    "sicherheitscode",
+    "e-mail bestätigen",
+    "passwort zurücksetzen"
   ],
 
   /* Login / sign-in verification flows */
