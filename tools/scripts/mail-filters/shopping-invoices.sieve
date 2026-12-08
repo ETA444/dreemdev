@@ -353,3 +353,98 @@ elsif anyof (
   fileinto "Shopping/Reselling";
   stop;
 }
+
+###############################################################################
+# Keyword fallback (additive). Runs only for mail that no rule above filed, so
+# the sender-specific rules keep priority. Replies stay in Inbox (real
+# threads), and promo / bank / security / job wording is left to the other
+# filters. Subject-only tests keep the script cheap.
+###############################################################################
+
+if anyof (
+  header :matches "subject" [
+    "re:*",
+    "fw:*",
+    "fwd:*",
+    "отн:*",
+    "отг:*"
+  ],
+  header :contains "subject" [
+    "отстъпка",
+    "намаление",
+    "промокод",
+    "промо код",
+    "%",
+    "безплатна доставка",
+    "free shipping",
+    "free delivery",
+    "rabatt",
+    "gutschein",
+    "kostenlos",
+    "sale",
+    "action required",
+    "failed",
+    "неуспеш",
+    "iban",
+    "банк",
+    "bank",
+    "транзакц",
+    "парола",
+    "password",
+    "код за",
+    "code",
+    "кандидат",
+    "application",
+    "interview"
+  ]
+)
+{
+    return;
+}
+
+# Shipping / delivery words (Bulgarian, English, German)
+if header :contains "subject" [
+  "пратк",
+  "изпратен",
+  "достав",
+  "куриер",
+  "shipped",
+  "shipping",
+  "dispatched",
+  "delivered",
+  "delivery",
+  "tracking",
+  "parcel",
+  "versandt",
+  "versendet",
+  "zugestellt",
+  "lieferung",
+  "geliefert",
+  "sendung",
+  "paket"
+]
+{
+  fileinto "Shopping/Tracking";
+  stop;
+}
+
+# Order / invoice words (all forms: поръчка, поръчката, поръчки, поръчка №, ...)
+if header :contains "subject" [
+  "поръчк",
+  "фактур",
+  "плащан",
+  "касов бон",
+  "order #",
+  "order no",
+  "order number",
+  "invoice",
+  "receipt",
+  "bestellung",
+  "rechnung",
+  "zahlung",
+  "quittung"
+]
+{
+  fileinto "Shopping/Invoices";
+  stop;
+}
