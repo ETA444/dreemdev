@@ -497,8 +497,7 @@ elsif anyof (
     "Sneak",
 	  "Cheeky",
     "xxl nutrition",
-    "nutra best",
-    "nutrabest"
+    "nutra best"
   ],
   header :contains "subject" [
     "gym",
@@ -746,6 +745,37 @@ elsif anyof (
     "review your purchase",
     "rate your order",
     "rate your purchase"
+  ]
+)
+{
+  fileinto "Shopping/Promotions/General";
+  stop;
+}
+
+###############################################################################
+# Keyword fallback (additive): welcome / registration / newsletter sign-up mail
+# from shops that no rule above claimed. Replies stay in Inbox.
+###############################################################################
+
+if allof (
+  not header :matches "subject" [
+    "re:*",
+    "fw:*",
+    "fwd:*",
+    "отн:*",
+    "отг:*"
+  ],
+  header :contains "subject" [
+    "добре дошъл",
+    "добре дошли",
+    "регистрирахме",
+    "регистрация",
+    "регистрационно",
+    "бюлетин",
+    "welcome to",
+    "willkommen",
+    "signing up",
+    "thanks for joining"
   ]
 )
 {
