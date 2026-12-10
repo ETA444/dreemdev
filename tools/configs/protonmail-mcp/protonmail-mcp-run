@@ -25,7 +25,7 @@ export PROTONMAIL_SMTP_HOST="127.0.0.1"
 # Bridge on this Mac listens on IMAP 1144 and SMTP 1026 (not the 1143/1025 defaults).
 export PROTONMAIL_SMTP_PORT="1026"
 export PROTONMAIL_VERIFY_SSL="false"
-export PROTONMAIL_SEND_MODE="draft_only"
+export PROTONMAIL_SEND_MODE="send"
 export PROTONMAIL_ALLOW_DESTRUCTIVE="false"
 export PROTONMAIL_LANGUAGE="en"
 export PROTONMAIL_HTTP_HOST="127.0.0.1"
