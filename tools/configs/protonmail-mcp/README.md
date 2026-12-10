@@ -9,7 +9,7 @@ Grok Bot ──HTTPS──> Cloudflare Access (service token) ──> cloudflare
 ## Files
 
 - `setup-protonmail-mcp.sh`: interactive, every step opt-in. Checks prerequisites, checks Keychain items (existence only), installs the wrapper and both LaunchAgents, runs a health check. Validate edits with `bash -n`.
-- `protonmail-mcp-run`: wrapper symlinked to `~/.local/bin/protonmail-mcp-run`. Reads the two secrets from the Keychain at start-up and starts `protonmail-mcp --http`. Safety defaults: `PROTONMAIL_SEND_MODE=draft_only`, `PROTONMAIL_ALLOW_DESTRUCTIVE=false`, host allow-list limited to the tunnel hostname plus localhost.
+- `protonmail-mcp-run`: wrapper symlinked to `~/.local/bin/protonmail-mcp-run`. Reads the two secrets from the Keychain at start-up and starts `protonmail-mcp --http`. Safety defaults: `PROTONMAIL_SEND_MODE=send`, `PROTONMAIL_ALLOW_DESTRUCTIVE=false`, host allow-list limited to the tunnel hostname plus localhost.
 - `com.eta444.protonmail-mcp.plist`: LaunchAgent template for the wrapper (`__HOME__` is filled in when installed).
 - `com.eta444.cloudflared-proton-mcp.plist`: LaunchAgent template for the tunnel.
 - `cloudflared-config.yml.template`: becomes `~/.cloudflared/config.yml` (`proton-mcp.georgedreemer.com` → `http://127.0.0.1:8765`).
